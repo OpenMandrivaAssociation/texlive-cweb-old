@@ -1,34 +1,20 @@
-Name:		texlive-cweb-old
-Version:	49271
-Release:	2
-Summary:	CWEB system
+%global tl_name cweb-old
+%global tl_revision 49271
+
+Name:		texlive-%{tl_name}
+Version:	%{tl_revision}
+Release:	1
+Summary:	TeX Live package cweb-old
 Group:		Publishing
-URL:		https://www.ctan.org/tex-archive/macros/latex/contrib/cweb-old
-License:	distributable
-Source0:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/cweb-old.r%{version}.tar.xz
+URL:		https://www.ctan.org/pkg/cweb-old
+License:	LPPL
+Source0:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/cweb-old.r%{tl_revision}.tar.xz
 BuildArch:	noarch
+BuildSystem:	texlive
 BuildRequires:	texlive-tlpkg
-Requires(pre):	texlive-tlpkg
-Requires(post):	texlive-kpathsea
+%texlive_base_requires
+Provides:	texlive(%{tl_name}) = %{tl_revision}
 
 %description
-The CWEB system is a system for literate programming, also known as structured
-software documentation, with code written in the C and C++ languages.
+TeX Live package cweb-old.
 
-%prep
-%autosetup -p1 -c
-
-%build
-
-%install
-rm -rf tlpkg
-mkdir -p %{buildroot}%{_texmfdistdir}
-cp -a * %{buildroot}%{_texmfdistdir}
-
-%files
-%{_texmfdistdir}/tex/plain/cweb-old
-
-%post -p %{_sbindir}/texlive.post
-
-%postun
-[ "$1" -eq 0 ] && %{_sbindir}/texlive.post
